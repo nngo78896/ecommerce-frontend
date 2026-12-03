@@ -1,0 +1,29 @@
+<!--
+ * [FE-39] Purpose: Defines the root HTML document, metadata, and React mount point.
+ * Related: main.tsx, App.tsx, Vite-generated asset bundle.
+ -->
+<!doctype html>
+<html lang="vi">
+  <head>
+    <!-- [FE-39-S01] Document metadata: Define encoding, responsive viewport, title, and social preview. File: index.html; related to frontend discovery and sharing. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPA Tools — Công Cụ & Thiết Bị Kỹ Thuật Chính Hãng</title>
+    <meta
+      name="description"
+      content="GPA (Gia Phúc Ân) Tools chuyên cung cấp máy khoan, máy mài, thiết bị đo lường laser, máy rửa xe và dụng cụ cầm tay chính hãng."
+    />
+    <meta property="og:title" content="GPA Tools (Gia Phúc Ân) — Công Cụ & Thiết Bị Kỹ Thuật Chính Hãng" />
+    <meta
+      property="og:description"
+      content="Thiết bị công nghiệp và dụng cụ cầm tay chính hãng tại GPA (Gia Phúc Ân) Tools. Giao nhanh 2 giờ, kiểm tra hàng trước khi thanh toán."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="bg-[#FAFAFA] text-[#0A0A0A] antialiased selection:bg-[#DC2626]/15 selection:text-[#B91C1C]">
+    <!-- [FE-39-S02] React mount: Provide the root element and load the frontend entry point from src/main.tsx. File: index.html; related to src/main.tsx and App.tsx. -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

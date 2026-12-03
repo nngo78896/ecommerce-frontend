@@ -12,6 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { createAdminRouter } from './admin_page/server/adminRouter';
 
 dotenv.config();
 
@@ -88,7 +89,7 @@ interface AdvisorRequestBody {
 
 async function startServer(): Promise<void> {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '5mb' }));
 
   /**
    * API Tư vấn kỹ thuật chuyên sâu (/api/advisor)
@@ -201,6 +202,9 @@ Hãy phân tích kỹ bài toán thực tế của khách hàng (vật liệu l�
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ status: 'ok', service: 'van-luc-tools-storefront' });
   });
+
+  // Bộ định tuyến API Quản trị Admin GPA Tools (/api/admin/*)
+  app.use('/api/admin', createAdminRouter());
 
   if (!isProduction) {
     // Trong chế độ phát triển, nhúng Vite middleware để phục vụ React + Tailwind trực tiếp trên cổng 3000

@@ -1,0 +1,13 @@
+{
+  "name": "gpa-tools-workspace",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=react-example",
+    "build": "npm run build --workspace=react-example",
+    "start": "npm run start --workspace=react-example",
+    "lint": "npm run lint --workspace=react-example"
+  }
+}
